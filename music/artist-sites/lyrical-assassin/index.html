@@ -108,6 +108,19 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;color:#8f8a82;font-s
 </div>
 <p class="note">Die Downloads bleiben im geschützten DistroKid-Konto. Diese Künstlerseite verlinkt direkt auf das Album-Dashboard und speichert keine privaten Masterdateien oder Zugangsdaten.</p>
 </section>
+<section id="crypto-downloads">
+<div class="label">Direct artist support</div><h2>Musik kaufen · Bitcoin</h2>
+<p class="sub">Unterstütze Lyrical Assassin direkt. Die vorgesehenen Preise sind 5 USD pro Track oder 20 USD für das Album.</p>
+<div class="platforms" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">
+<div class="platform"><b>Einzeltrack</b><strong style="font-size:1.6rem;color:var(--gold)">$5 USD</strong><small>Pro Song · Bitcoin</small></div>
+<div class="platform"><b>Komplettes Album</b><strong style="font-size:1.6rem;color:var(--gold)">$20 USD</strong><small>Album-Download · Bitcoin</small></div>
+</div>
+<div class="download-card" style="margin-top:16px">
+<div><div class="label">Bitcoin · BTC network only</div><strong>Empfangsadresse</strong><p id="btc-address" style="overflow-wrap:anywhere;color:var(--gold);font-family:ui-monospace,monospace">bc1q4q7lujkr8mcv9e7suet524uxjfwlaxm7aelq5y</p><p>Bitte ausschließlich BTC über das Bitcoin-Netzwerk senden. Überweisungen anderer Coins oder Netzwerke können verloren gehen.</p></div>
+<button class="btn secondary" type="button" id="copy-btc">Adresse kopieren</button>
+</div>
+<p class="note">Wichtig: Die TXID-Einreichung, sichere Gastbestellung, Admin-Bestätigung und geschützte Download-Freigabe sind noch nicht aktiv. Diese statische Render-Seite kann Zahlungen nicht serverseitig speichern oder verifizieren. Es wird kein Download freigeschaltet, bevor eine geschützte Admin-Anbindung und dauerhafte Bestellspeicherung eingerichtet und getestet sind. Die offiziellen DistroKid-Dateien bleiben bis dahin in deinem geschützten DistroKid-Konto.</p>
+</section>
 <section id="artist">
 <div class="label">About the artist</div><h2>LYRICAL ASSASSIN</h2>
 <p class="sub">Kraftvolle Texte, intensive Geschichten und eine eigenständige Rap-Identität. Lyrical Assassin verbindet lyrische Präzision mit atmosphärischen Sounds. Diese offizielle Künstlerseite bündelt Releases, Streaming-Zugänge und wichtige Veröffentlichungslinks.</p>
@@ -116,4 +129,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;color:#8f8a82;font-s
 </main>
 <footer class="wrap"><span>© <span id="year"></span> LYRICAL ASSASSIN</span><span>AUREALIS MUSIC GROUP · Official Artist Website</span></footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+<script>
+(()=>{const b=document.getElementById('copy-btc');const a=document.getElementById('btc-address');if(!b||!a)return;b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(a.textContent.trim());b.textContent='Kopiert ✓'}catch{b.textContent='Bitte Adresse markieren und kopieren'};setTimeout(()=>b.textContent='Adresse kopieren',2200)})})();
+</script>
 </body></html>
